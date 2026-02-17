@@ -21,7 +21,7 @@ import {
   SidebarMenuItem,
 } from '../ui/sidebar'
 import { Button } from '../ui/button'
-import suwenengLogoBrown from '@/assets/images/suweneng-logo.png'
+import suwenengLogo from '@/assets/images/suweneng-logo.png'
 import { useState } from 'react'
 
 /** Main app navigation items. Add href or onClick when wiring up routing/actions. */
@@ -49,7 +49,7 @@ export function AppSidebar() {
       {/* header */}
       <SidebarHeader>
         <img
-          src={suwenengLogoBrown}
+          src={suwenengLogo}
           alt="Logo"
           className="w-full h-20 object-contain"
         />
@@ -81,7 +81,7 @@ export function AppSidebar() {
       <SidebarFooter>
         <Button
           className={
-            'w-full justify-start cursor-pointer bg-white text-black hover:bg-secondary hover:text-black'
+            'w-full justify-start cursor-pointer bg-white text-black hover:bg-stone-400 hover:text-white'
           }
         >
           <LogOutIcon />

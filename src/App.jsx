@@ -1,24 +1,27 @@
-import { AppSidebar } from './components/layout/app-sidebar'
-import {
-  SidebarInset,
-  SidebarProvider,
-  SidebarTrigger,
-} from './components/ui/sidebar'
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
+import { LoginPage } from './features/backoffice/auth/ui/pages/LoginPage'
+import AuthLayout from './features/backoffice/auth/ui/components/AuthLayout'
+import { AppLayout } from './components/layout/index'
 
 function App() {
   return (
-    <SidebarProvider>
-      <AppSidebar />
-      <SidebarInset>
-        <header className="flex h-14 shrink-0 items-center gap-2 border-b px-4">
-          <SidebarTrigger />
-          <span className="text-sm font-medium text-muted-foreground">
-            Dashboard
-          </span>
-        </header>
-        <div className="flex-1 p-4">{/* content */}</div>
-      </SidebarInset>
-    </SidebarProvider>
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element={<Navigate to="/auth/login" replace />} />
+
+        {/* User Authentication Routes */}
+        <Route path="/auth" element={<AuthLayout />}>
+          <Route index element={<Navigate to="login" replace />} />
+          <Route path="login" element={<LoginPage />} />
+        </Route>
+
+        {/* Backoffice Routes */}
+        <Route path="/backoffice" element={<AuthLayout />}>
+          <Route index element={<Navigate to="dashboard" replace />} />
+          <Route path="dashboard" element={<AppLayout />} />
+        </Route>
+      </Routes>
+    </BrowserRouter>
   )
 }
 
